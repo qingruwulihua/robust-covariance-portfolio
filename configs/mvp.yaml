@@ -1,0 +1,52 @@
+project:
+  name: robust-covariance-portfolio
+  stage: mvp
+  random_seed: 42
+
+data:
+  dataset: fama_french_49_industry
+  weighting: value_weighted
+  frequency: daily
+  start_date: "2000-01-01"
+  end_date: "2025-12-31"
+  returns_unit: decimal
+
+backtest:
+  estimation_window: 252
+  rebalance_frequency: monthly
+  decision_time: month_end_close
+  holding_start: next_trading_day
+  annualization_factor: 252
+
+covariance_estimators:
+  - sample
+  - ledoit_wolf
+  - oas
+
+portfolio:
+  objective: minimum_variance
+  fully_invested: true
+  long_only: true
+  minimum_weight: 0.0
+  maximum_weight: 0.10
+
+benchmarks:
+  - equal_weight
+
+transaction_costs:
+  basis_points:
+    - 0
+    - 5
+    - 10
+  turnover_definition: one_way_drift_adjusted
+
+evaluation:
+  primary_metric: absolute_log_variance_error
+  secondary_metrics:
+    - annualized_return
+    - annualized_volatility
+    - sharpe_ratio
+    - maximum_drawdown
+    - effective_number_of_assets
+    - maximum_asset_weight
+    - turnover
