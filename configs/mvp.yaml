@@ -10,6 +10,10 @@ data:
   start_date: "2000-01-01"
   end_date: "2025-12-31"
   returns_unit: decimal
+  # Official Ken French Data Library file (value-weighted daily section).
+  # Raw data are downloaded locally and never committed to the repository.
+  source_url: "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/49_Industry_Portfolios_Daily_CSV.zip"
+  raw_path: "data/raw/49_Industry_Portfolios_Daily_CSV.zip"
 
 backtest:
   estimation_window: 252

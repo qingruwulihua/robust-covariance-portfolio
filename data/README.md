@@ -1,23 +1,26 @@
 # Data
 
-本目录用于存放项目数据，但原始数据和生成的数据文件不提交到Git仓库。
+Raw and processed data are **not committed** to this repository. They are
+downloaded from the official source by the code and kept locally.
 
-## Directory Structure
+## Source
 
-- `raw/`：保存从原始来源下载、未经修改的数据；
-- `processed/`：保存经过清洗、转换和验证的数据。
+- Dataset: Fama-French 49 Industry Portfolios, daily returns
+- Section used: **Average Value Weighted Returns -- Daily** (first section of
+  the file; the equal-weighted section is never read)
+- Official URL:
+  https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/49_Industry_Portfolios_Daily_CSV.zip
+- Local path after download: `data/raw/49_Industry_Portfolios_Daily_CSV.zip`
+  (git-ignored)
+- Source returns are in percent and are converted to decimals by
+  `robust_covariance.data`. Missing values coded `-99.99` / `-999` become NaN.
+- The run metadata (`outputs/run_metadata.json`) records the download date
+  (when downloaded by the run), file SHA-256, sample period, and observation
+  counts, so any reported result can be traced to an exact data vintage.
 
-## Data Policy
+## Policy
 
-1. 原始数据下载后保持不变；
-2. 所有清洗步骤必须由代码完成；
-3. 不手工修改处理后的数据；
-4. 记录数据来源、下载日期、文件哈希和收益单位；
-5. 不提交受许可限制、体积较大或可自动重建的数据；
-6. 不使用未来信息填补历史缺失值。
-
-## MVP Dataset
-
-MVP计划使用Fama–French 49个价值加权行业组合的日收益率。
-
-具体下载地址、引用信息和处理方法将在数据管道实现后补充。
+1. Raw downloads are never modified by hand; all cleaning is done in code.
+2. No future information is used to fill historical missing values. If the
+   sample contains missing values, the backtest refuses to run.
+3. Please cite the Ken French Data Library when using these data.

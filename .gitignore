@@ -29,7 +29,7 @@ env/
 .vscode/
 .idea/
 
-# Raw and generated data
+# Raw and generated data (downloaded from the official source, never committed)
 data/raw/
 data/processed/
 
